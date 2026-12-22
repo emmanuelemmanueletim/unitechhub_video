@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UNITECH HUB is a fast, clean video downloader for public links from YouTube, TikTok, Instagram and more." />
+  <meta name="theme-color" content="#091625" />
+  <title>UNITECH HUB | Keep the moment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a href="#home" class="brand-lockup" aria-label="UNITECH HUB home">
+        <img src="logo.png" alt="UNITECH HUB" class="brand-mark" />
+        <span class="brand-name">UNITECH <b>HUB</b></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#how">How it works</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="mobileMenuBtn" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <a href="#how">How it works</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-section">
+      <div class="hero-grain"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-mark"></span> a quieter way to download</div>
+          <h1>Bring the<br /><em>moment</em> with you.</h1>
+          <p class="hero-lede">A focused video downloader for the things worth keeping. Paste a public link, choose your quality, and get a clean file in a few clicks.</p>
+
+          <div class="hero-links">
+            <a href="#download" class="primary-link">Start with a link <i class="fas fa-arrow-down"></i></a>
+            <a href="#how" class="text-link">See how it works <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-avatars" aria-hidden="true">
+              <span><i class="fab fa-youtube"></i></span>
+              <span><i class="fab fa-tiktok"></i></span>
+              <span><i class="fab fa-instagram"></i></span>
+            </div>
+            <div><strong>1000+ platforms</strong><small>One simple workspace</small></div>
+          </div>
+        </div>
+
+        <div id="download" class="download-console reveal reveal-delay">
+          <div class="console-topline">
+            <span class="mono-label">WORKSPACE / 01</span>
+            <span class="secure-label"><i class="fas fa-lock"></i> temporary by design</span>
+          </div>
+          <div class="console-heading">
+            <div>
+              <p class="console-kicker">Ready when you are</p>
+              <h2>Download a video</h2>
+            </div>
+            <span class="console-orb" aria-hidden="true"></span>
+          </div>
+          <div class="console-line"></div>
+
+          <div class="download-card">
+            <label for="videoUrl" class="field-label"><span>01</span> Paste a public link</label>
+            <div class="url-row">
+              <div class="url-field">
+                <i class="fas fa-link" aria-hidden="true"></i>
+                <input type="url" id="videoUrl" placeholder="https://youtube.com/watch?v=..." autocomplete="off" spellcheck="false" aria-label="Video URL" />
+                <button type="button" id="pasteBtn" class="paste-btn" title="Paste from clipboard" aria-label="Paste from clipboard">
+                  <i class="fas fa-paste"></i>
+                </button>
+              </div>
+              <button id="fetchBtn" class="fetch-btn" type="button">
+                <span>Fetch</span><i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <div id="qualitySection" class="quality-section hidden">
+              <label class="field-label"><span>02</span> Choose your quality</label>
+              <div class="quality-buttons" id="qualityButtons"></div>
+            </div>
+
+            <div id="loadingState" class="state-box loading-state hidden" aria-live="polite">
+              <span class="loading-spinner"></span>
+              <div><strong id="loadingTitle">Fetching video info...</strong><small id="loadingSub">Contacting the platform and reading available formats</small></div>
+            </div>
+
+            <div id="errorState" class="state-box error-state hidden" aria-live="assertive">
+              <span class="state-icon"><i class="fas fa-triangle-exclamation"></i></span>
+              <div><strong id="errorTitle">Something went wrong</strong><small id="errorMessage"></small></div>
+            </div>
+
+            <div id="resultCard" class="result-card hidden">
+              <div class="result-rule"><span>03</span> Your source is ready</div>
+              <div class="result-main">
+                <img id="videoThumb" src="" alt="Video thumbnail" />
+                <div class="result-copy">
+                  <h3 id="videoTitle"></h3>
+                  <div class="result-meta"><span id="videoUploader"></span><span id="videoDuration"></span><span id="videoExtractor"></span></div>
+                  <div class="result-actions">
+                    <button id="downloadVideoBtn" class="action-button action-primary" type="button"><i class="fas fa-download"></i> Download video</button>
+                    <button id="downloadAudioBtn" class="action-button action-secondary" type="button"><i class="fas fa-wave-square"></i> MP3 audio</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="progressSection" class="progress-section hidden">
+                <div class="progress-copy"><span id="progressLabel">Preparing download...</span><span id="progressPercent">0%</span></div>
+                <div class="progress-track"><div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%"></div></div>
+              </div>
+
+              <div id="successSection" class="success-section hidden">
+                <div class="success-copy"><span class="success-mark"><i class="fas fa-check"></i></span><div><strong>Ready to save</strong><small id="successFilename"></small></div></div>
+                <a id="finalDownloadLink" href="#" class="save-button" download><i class="fas fa-cloud-arrow-down"></i> Save file</a>
+                <p><i class="fas fa-shield-halved"></i> Temporary server copy is removed after transfer.</p>
+              </div>
+            </div>
+
+            <div class="console-note"><i class="fas fa-circle-info"></i> No account. No watermark. Your server-side copy is temporary.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ticker" aria-label="Supported services">
+        <div class="shell ticker-inner">
+          <span class="ticker-label">WORKS WITH</span>
+          <div class="ticker-list"><span>YouTube</span><i class="fas fa-plus"></i><span>TikTok</span><i class="fas fa-plus"></i><span>Instagram</span><i class="fas fa-plus"></i><span>Vimeo</span><i class="fas fa-plus"></i><span>Reddit</span><i class="fas fa-plus"></i><span>and 1000 more</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="process-section section-space">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <div><span class="section-overline">THE SHORT VERSION</span><h2>Less clicking.<br /><em>More keeping.</em></h2></div>
+          <p>Everything you need is in one focused flow. No account maze, no clutter, no mystery buttons.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <span class="process-number">01</span><span class="process-icon"><i class="fas fa-link"></i></span>
+            <h3>Bring the link</h3><p>Copy a public video link from a supported platform and drop it into the workspace.</p><span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+          </article>
+          <article class="process-card process-card-accent reveal reveal-delay-1">
+            <span class="process-number">02</span><span class="process-icon"><i class="fas fa-sliders"></i></span>
+            <h3>Set the feel</h3><p>Pick the resolution that fits the moment, or take the soundtrack as a crisp MP3.</p><span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+          </article>
+          <article class="process-card reveal reveal-delay-2">
+            <span class="process-number">03</span><span class="process-icon"><i class="fas fa-download"></i></span>
+            <h3>Keep it close</h3><p>Save the finished file to your device. The temporary server copy disappears after delivery.</p><span class="card-arrow"><i class="fas fa-check"></i></span>
+          </article>
+        </div>
+
+        <div class="story-strip reveal">
+          <div class="story-photo" role="img" aria-label="Laptop showing code on a screen"></div>
+          <div class="story-copy"><span class="section-overline">BUILT FOR FLOW</span><h3>A small tool with a serious point of view.</h3><p>UNITECH HUB keeps the interface quiet so the content can stay loud. The result is fast, human, and easy to return to.</p><a href="#faq" class="text-link dark-link">Read the common questions <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="platform-section section-space">
+      <div class="shell">
+        <div class="platform-heading reveal"><div><span class="section-overline light-overline">ONE TOOL / MANY SOURCES</span><h2>The internet is<br /><em>your library.</em></h2></div><p>From everyday favorites to the platforms you visit once in a while, bring the public moments you care about into one clean workflow.</p></div>
+        <div class="platform-grid" id="platformsGrid">
+          <div class="platform-tile"><i class="fab fa-youtube"></i><span>YouTube</span><small>video</small></div>
+          <div class="platform-tile"><i class="fab fa-tiktok"></i><span>TikTok</span><small>shorts</small></div>
+          <div class="platform-tile"><i class="fab fa-instagram"></i><span>Instagram</span><small>reels</small></div>
+          <div class="platform-tile"><i class="fab fa-vimeo-v"></i><span>Vimeo</span><small>creative</small></div>
+          <div class="platform-tile"><i class="fab fa-reddit-alien"></i><span>Reddit</span><small>clips</small></div>
+          <div class="platform-tile platform-tile-more"><strong>+1000</strong><span>more sites</span><small>powered by yt-dlp</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-section section-space">
+      <div class="shell faq-layout">
+        <div class="faq-intro reveal"><span class="section-overline">GOOD TO KNOW</span><h2>Questions,<br /><em>answered.</em></h2><p>Keep this nearby if you want to know how the workspace handles your links and files.</p></div>
+        <div class="accordion faq-list reveal reveal-delay" id="faqAccordion">
+          <div class="faq-item">
+            <h3><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false">Is this free to use?<span class="faq-plus"><i class="fas fa-plus"></i></span></button></h3>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. UNITECH HUB is free for personal use and does not require registration.</div></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">Do downloads have watermarks?<span class="faq-plus"><i class="fas fa-plus"></i></span></button></h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">No. We do not add a watermark. The final quality depends on what the source platform makes available.</div></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">Which platforms are supported?<span class="faq-plus"><i class="fas fa-plus"></i></span></button></h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">YouTube, TikTok, X, Instagram, Facebook, Vimeo, Reddit, Twitch, Dailymotion, SoundCloud and 1000+ other sites supported by yt-dlp.</div></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">Is it legal?<span class="faq-plus"><i class="fas fa-plus"></i></span></button></h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Only download content you have the right to use. You are responsible for respecting copyright and each platform's terms of service.</div></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">How long are files kept?<span class="faq-plus"><i class="fas fa-plus"></i></span></button></h3>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Files live in temporary server storage. Once the file is sent, the server copy is removed. Unopened links are automatically deleted after 30 minutes.</div></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false">Does the server keep my video?<span class="faq-plus"><i class="fas fa-plus"></i></span></button></h3>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">No. The server uses a temporary copy only to deliver your download. The file remains on your device only if you choose to save it.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-top"><a href="#home" class="brand-lockup"><img src="logo.png" alt="UNITECH HUB" class="brand-mark" /><span class="brand-name">UNITECH <b>HUB</b></span></a><span class="footer-note">Technology for smarter learning.</span><div class="footer-links"><a href="terms.html" class="footer-link">Terms of Service</a><a href="https://unitechhub.com.ng" target="_blank" rel="noopener" class="footer-link">unitechhub.com.ng <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
+    <div class="shell footer-bottom"><span>© 2026 UNITECH HUB</span><span>Built for the moments worth keeping.</span></div>
+  </footer>
+
+  <aside id="termsModal" class="terms-modal hidden" role="note" aria-label="Terms of Service notice">
+    <section class="terms-dialog">
+      <div id="termsPrompt" class="terms-prompt">
+        <div class="terms-prompt-icon"><i class="fas fa-file-signature"></i></div>
+        <div class="terms-prompt-copy">
+          <span class="section-overline">NEW TO UNITECH HUB?</span>
+          <h2 id="termsTitle">Read this before you download.</h2>
+          <p id="termsPromptIntro">A quick look at how this service works and what you agree to when you use it.</p>
+        </div>
+        <a id="readTermsBtn" class="terms-read-btn" href="terms.html">Read terms <i class="fas fa-arrow-right"></i></a>
+        <button id="termsDismissBtn" class="terms-dismiss" type="button" aria-label="Dismiss terms notice"><i class="fas fa-xmark"></i></button>
+      </div>
+
+      <div id="termsFull" class="terms-full hidden">
+      <div class="terms-header">
+        <span class="section-overline light-overline">UNITECH HUB / TERMS</span>
+        <h2 id="termsFullTitle">Before you keep<br /><em>the moment.</em></h2>
+        <p id="termsIntro">Please read these terms before using the downloader. They explain what this service is for and what you agree to when you continue.</p>
+        <span class="terms-date">Effective 22 December 2026</span>
+      </div>
+
+      <div class="terms-scroll">
+        <div class="terms-notice"><i class="fas fa-circle-info"></i><span>These terms are set by UNITECH HUB for this service. If you do not agree with them, please do not use the downloader.</span></div>
+
+        <article class="terms-row"><span class="terms-index">Section 1</span><div><h3>What the service does</h3><p>UNITECH HUB provides a tool that helps you retrieve publicly available video or audio through links you submit. We do not claim ownership of, host permanently, or publish the content you request.</p></div></article>
+        <article class="terms-row"><span class="terms-index">Section 2</span><div><h3>Use it lawfully</h3><p>You may use the service only for lawful, personal, and permitted purposes. You must have the necessary permission or other lawful right to download and use the content, and you must follow the rules of the platform where it was published.</p></div></article>
+        <article class="terms-row"><span class="terms-index">Section 3</span><div><h3>Your responsibility</h3><p>You are responsible for every link you submit and every file you save. Do not use UNITECH HUB to infringe copyright, bypass access controls, harass others, distribute harmful material, or abuse the service.</p></div></article>
+        <article class="terms-row"><span class="terms-index">Section 4</span><div><h3>Temporary files</h3><p>Files are created in temporary server storage only to complete your request. The server copy is removed after it is sent, while unopened download links expire automatically. Any copy saved to your device is your responsibility.</p></div></article>
+        <article class="terms-row"><span class="terms-index">Section 5</span><div><h3>Third-party platforms</h3><p>YouTube, TikTok, Instagram, Vimeo, Reddit, and other platforms remain independent third parties. UNITECH HUB is not sponsored by or affiliated with them, and their availability and rules may change without notice.</p></div></article>
+        <article class="terms-row"><span class="terms-index">Section 6</span><div><h3>Availability</h3><p>We work to keep the service useful, but we cannot promise that every link, platform, format, or download will always work. We may improve, limit, pause, or discontinue parts of the service when necessary.</p></div></article>
+        <article class="terms-row"><span class="terms-index">Section 7</span><div><h3>Changes to these terms</h3><p>UNITECH HUB may update these terms as the service changes. The current version is the one shown here. Continuing to use the service after an update means you accept the revised terms.</p></div></article>
+
+        <p class="terms-closing">Questions about these terms? Visit <a href="https://unitechhub.com.ng" target="_blank" rel="noopener">unitechhub.com.ng</a>. By selecting “I agree and continue,” you confirm that you have read and accepted these Terms of Service.</p>
+      </div>
+
+      <div class="terms-footer">
+        <label class="terms-check"><input id="termsCheckbox" type="checkbox" /><span>I have read and agree to the UNITECH HUB Terms of Service.</span></label>
+        <button id="acceptTermsBtn" class="accept-terms-btn" type="button" disabled>I agree and continue <i class="fas fa-arrow-right"></i></button>
+      </div>
+      </div>
+    </section>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
