@@ -2231,3 +2231,78 @@ body.terms-open {
   font-size: 0.7rem;
   font-weight: 600;
 }
+
+/* Keep the fetched video card readable on narrow screens. */
+@media (max-width: 640px) {
+  .result-card,
+  .result-main,
+  .result-copy,
+  .progress-section,
+  .success-section {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .result-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .result-main > img {
+    width: 100%;
+    height: auto;
+    max-height: 190px;
+    aspect-ratio: 16 / 9;
+    flex: none;
+  }
+
+  .result-copy h3 {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .result-meta {
+    gap: 6px 8px;
+  }
+
+  .result-meta span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .result-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .action-button {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .progress-copy {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .progress-copy span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .success-copy > div {
+    min-width: 0;
+  }
+
+  .success-copy small {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
+}
