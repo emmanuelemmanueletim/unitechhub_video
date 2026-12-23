@@ -689,6 +689,7 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 13px;
+  min-width: 0;
 }
 
 .result-main > img {
@@ -705,15 +706,13 @@ button {
 }
 
 .result-copy h3 {
-  overflow: hidden;
   margin: -2px 0 5px;
   color: #fff;
   font-family: var(--display);
   font-size: 1.02rem;
   font-weight: 500;
   letter-spacing: -0.02em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .result-meta {
@@ -728,6 +727,11 @@ button {
   content: "•";
   margin-right: 5px;
   color: var(--orange-light);
+}
+
+.result-meta span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .result-actions {
@@ -2257,20 +2261,8 @@ body.terms-open {
     flex: none;
   }
 
-  .result-copy h3 {
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
   .result-meta {
     gap: 6px 8px;
-  }
-
-  .result-meta span {
-    min-width: 0;
-    overflow-wrap: anywhere;
   }
 
   .result-actions {
