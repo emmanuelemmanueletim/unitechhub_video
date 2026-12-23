@@ -7,10 +7,8 @@
   "use strict";
 
   // ── Config ──────────────────────────────────────────────
-  // Change this to your backend URL in production
-  const API_BASE = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-    ? "http://127.0.0.1:8000"
-    : "http://127.0.0.1:8000"; // replace with your deployed API URL
+  // Deployed FastAPI backend
+  const API_BASE = "https://video-backend-beta.vercel.app";
 
   // ── DOM refs ────────────────────────────────────────────
   const $ = (sel) => document.querySelector(sel);
